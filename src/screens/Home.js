@@ -53,7 +53,13 @@ export default function Home({ route }) {
             if (res.data?.success) {
                 // clear any stored client state if you use it
                 // localStorage.removeItem("user"); // not typical in RN
-                navigation.navigate("Login");
+                //removing data from AsyncStorage
+                try {
+                    await AsyncStorage.clear();
+                    navigation.navigate('Login');
+                    } catch (error) {
+                        console.log(error);
+                    }
             } else {
                 Alert.alert(res.data?.error || "Logout failed");
             }
@@ -61,13 +67,7 @@ export default function Home({ route }) {
             Alert.alert("Logout request failed");
         }
 
-        //removing data from AsyncStorage
-        try {
-            await AsyncStorage.clear();
-            navigation.navigate('Login');
-        } catch (error) {
-            console.log(error);
-        }
+        
     }
 
     return (

@@ -56,7 +56,7 @@ export default function Login() {
 
   return (
     <View style={styles.container}>
-      <Text style={{fontWeight: '600', fontSize: 34, marginBottom: 34}}>Login Page</Text>
+      <Text style={styles.title}>Login Page</Text>
       <View style={styles.loginContainer}>
         <Text style={styles.label}>Email</Text>
         <TextInput 
@@ -65,6 +65,8 @@ export default function Login() {
           style={styles.input}
           value={email}
           onChangeText={(value) => setEmail(value)} 
+          onHoverIn={() => setOnHover(true)}
+          onHoverOut={() => setOnHover(false)}
           autoCapitalize="none"
         />
         <Text style={styles.label}>Password</Text>
@@ -73,7 +75,7 @@ export default function Login() {
           secureTextEntry={true} 
           style={styles.input}
           value={password}
-          onChangeText={(value) => setPassword(value)} 
+          onChangeText={(value) => setPassword(value)}
         />
       </View>
       <MyButton color="rgba(11, 229, 120, 0.93)" title="Log in" onPress={handleSubmit} />
@@ -85,7 +87,13 @@ const styles = StyleSheet.create({
   container: {
       flex: 1,
       justifyContent: 'center',
-      alignItems: 'center'
+      alignItems: 'center',
+  },
+  title: {
+      fontWeight: '600', 
+      fontSize: 34, 
+      marginBottom: 34,
+      color: '#1be882ff',
   },
   loginContainer: {
       width: '80%',
@@ -94,11 +102,11 @@ const styles = StyleSheet.create({
   input: {
       marginVertical: 8,
       borderWidth: 1,
-      borderColor: '#454445ed',
+      borderColor: '#141615ed',
       height: 45,
       fontSize: 18,
       borderRadius: 5,
-      padding: 8    
+      padding: 12    
   },
   label: {
       fontWeight: 500,

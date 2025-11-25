@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = "http://192.168.1.150/raffy-login-backend/api.php";
+const API_BASE_URL = "http://10.237.202.243/raffy-login-backend/api.php";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
