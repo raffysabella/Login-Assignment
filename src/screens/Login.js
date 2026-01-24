@@ -56,7 +56,7 @@ export default function Login() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Login Page</Text>
+      <Text style={styles.title}>Login App</Text>
       <View style={styles.loginContainer}>
         <Text style={styles.label}>Email</Text>
         <TextInput 
